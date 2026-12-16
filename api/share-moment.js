@@ -72,7 +72,7 @@ async function releaseLock(lockKey) {
   }
 }
 
-function isOriginAllowed(req) {
+function getAllowedRequestOrigin(req) {
   const originHeader = req.headers?.origin || '';
   const refererHeader = req.headers?.referer || '';
   const hostHeader = req.headers?.host || '';
@@ -94,20 +94,20 @@ function isOriginAllowed(req) {
       requestOrigin = new URL(refererHeader).origin.toLowerCase();
     }
   } catch {
-    return false;
+    return null;
   }
+
+  if (!requestOrigin) return null;
 
   if (configured.length > 0) {
-    return Boolean(requestOrigin && configured.includes(requestOrigin));
+    return configured.includes(requestOrigin) ? requestOrigin : null;
   }
 
-  // When ALLOWED_ORIGINS isn't explicitly set, allow same-host requests (including localhost dev)
-  if (!requestOrigin) return false;
   try {
     const reqHost = new URL(requestOrigin).host.toLowerCase();
-    return Boolean(hostHeader && reqHost === hostHeader.toLowerCase());
+    return hostHeader && reqHost === hostHeader.toLowerCase() ? requestOrigin : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -286,13 +286,27 @@ async function readBoundedBody(req) {
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
 
+  const allowedOrigin = getAllowedRequestOrigin(req);
+  if (allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  }
+
+  if (req.method === 'OPTIONS') {
+    res.statusCode = allowedOrigin ? 204 : 403;
+    res.end();
+    return;
+  }
+
   if (req.method !== 'POST') {
     res.statusCode = 405;
     res.end(JSON.stringify({ ok: false }));
     return;
   }
 
-  if (!isOriginAllowed(req)) {
+  if (!allowedOrigin) {
     res.statusCode = 403;
     res.end(JSON.stringify({ ok: false }));
     return;

@@ -172,7 +172,7 @@ export default function CelebrationOverlay() {
     } catch {
       return 'idle';
     }
-  }); // 'idle' | 'sending' | 'sent' | 'copied'
+  }); // 'idle' | 'sending' | 'sent' | 'error'
 
   const beatSec = (beatDurationMs || 750) / 1000;
 
@@ -286,10 +286,12 @@ export default function CelebrationOverlay() {
     playPop();
     setShareStatus('sending');
 
+    const endpoint = SITE_CONFIG.shareMomentEndpoint || '/api/share-moment';
+
     try {
-      const res = await fetch('/api/share-moment', {
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           eventType: 'share',
           name: personalization.name,
@@ -313,30 +315,11 @@ export default function CelebrationOverlay() {
         return;
       }
     } catch {
-      // fallback below if static hosting has no API endpoint
+      // handled below
     }
 
-    const url = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `For ${personalization.name} 💕`,
-          text: 'She said YES! 💖',
-          url,
-        });
-        setShareStatus('idle');
-        return;
-      } catch {
-        // fallback to copy
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareStatus('copied');
-      setTimeout(() => setShareStatus('idle'), 2500);
-    } catch {
-      setShareStatus('idle');
-    }
+    setShareStatus('error');
+    setTimeout(() => setShareStatus('idle'), 3500);
   };
 
   return (
@@ -644,7 +627,7 @@ export default function CelebrationOverlay() {
                   disabled={shareStatus === 'sending' || shareStatus === 'sent'}
                   className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#E8457E] px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 disabled:cursor-default disabled:opacity-80"
                 >
-                  {shareStatus === 'sent' || shareStatus === 'copied' ? (
+                  {shareStatus === 'sent' ? (
                     <Check className="h-4 w-4" />
                   ) : (
                     <Share2 className="h-4 w-4" />
@@ -652,9 +635,9 @@ export default function CelebrationOverlay() {
                   {shareStatus === 'sending'
                     ? 'Sending... 💌'
                     : shareStatus === 'sent'
-                    ? 'Moment Sent! 💖'
-                    : shareStatus === 'copied'
-                    ? 'Link Copied!'
+                    ? 'Sent to Sumant! 💖'
+                    : shareStatus === 'error'
+                    ? 'Needs Email Backend'
                     : 'Share Moment 💌'}
                 </button>
               </div>

@@ -11,6 +11,12 @@ export const SITE_CONFIG = {
   // Together since 22nd November 2026
   firstMetDate: '2026-11-22T00:00:00',
 
+  // Optional backend URL for YES / Share Moment emails when hosting static UI on GitHub Pages.
+  // Leave empty ('') when deployed on Vercel (same-origin '/api/share-moment' works automatically).
+  // If hosting UI on GitHub Pages, set this to your Vercel API URL (e.g. 'https://your-app.vercel.app/api/share-moment')
+  // or a Formspree endpoint (e.g. 'https://formspree.io/f/your_form_id').
+  shareMomentEndpoint: '',
+
   // Optional Formspree / webhook URL to notify you the moment she clicks YES
   // Example: 'https://formspree.io/f/your_form_id'
   yesNotificationWebhook: '',

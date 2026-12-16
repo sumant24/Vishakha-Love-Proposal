@@ -76,9 +76,10 @@ function ProposalExperience() {
     try {
       if (sessionStorage.getItem('love_proposal_yes_sent') !== 'true') {
         sessionStorage.setItem('love_proposal_yes_sent', 'true');
-        fetch('/api/share-moment', {
+        const endpoint = SITE_CONFIG.shareMomentEndpoint || '/api/share-moment';
+        fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             eventType: 'yes',
             name: personalization.name,
