@@ -18,6 +18,7 @@ import LiveCounter from './components/sections/LiveCounter';
 import LoveReasons from './components/sections/LoveReasons';
 import LoveLetter from './components/sections/LoveLetter';
 import CatchHeartsGame from './components/sections/CatchHeartsGame';
+import MemoryStoryMode from './components/sections/MemoryStoryMode';
 import ProposalSection from './components/sections/ProposalSection';
 import CelebrationOverlay from './components/CelebrationOverlay';
 
@@ -125,6 +126,7 @@ function ProposalExperience() {
             <LoveReasons />
             <LoveLetter />
             <CatchHeartsGame />
+            <MemoryStoryMode />
             <ProposalSection onAccept={handleAcceptProposal} />
           </main>
         </>

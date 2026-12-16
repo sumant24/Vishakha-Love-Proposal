@@ -1,7 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Calendar, Check, Copy, Heart, Mic, Pause, Play, RotateCcw, Share2, Sparkles, ChevronRight } from 'lucide-react';
+import {
+  Calendar,
+  Check,
+  ChevronRight,
+  Copy,
+  Heart,
+  Loader2,
+  Mic,
+  Pause,
+  Play,
+  RotateCcw,
+  Send,
+  Sparkles,
+} from 'lucide-react';
 import {
   CELEBRATION_CONTENT,
   DATE_PLANNER_CONTENT,
@@ -627,10 +640,12 @@ export default function CelebrationOverlay() {
                   disabled={shareStatus === 'sending' || shareStatus === 'sent'}
                   className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#E8457E] px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 disabled:cursor-default disabled:opacity-80"
                 >
-                  {shareStatus === 'sent' ? (
+                  {shareStatus === 'sending' ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : shareStatus === 'sent' ? (
                     <Check className="h-4 w-4" />
                   ) : (
-                    <Share2 className="h-4 w-4" />
+                    <Send className="h-4 w-4" />
                   )}
                   {shareStatus === 'sending'
                     ? 'Sending... 💌'
