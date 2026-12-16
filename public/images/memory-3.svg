@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE6F0"/>
+      <stop offset="100%" stop-color="#FFB3CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#bg3)"/>
+  <!-- Fairy lights string -->
+  <path d="M0 70 Q100 125 200 85 T400 95" fill="none" stroke="#5A3A46" stroke-width="2" opacity="0.35"/>
+  <circle cx="55" cy="92" r="10" fill="#FFFFFF"/><circle cx="125" cy="103" r="11" fill="#FFF5F8"/>
+  <circle cx="200" cy="85" r="12" fill="#FFFFFF"/><circle cx="275" cy="78" r="10" fill="#FFF5F8"/>
+  <circle cx="345" cy="92" r="11" fill="#FFFFFF"/>
+  <!-- Glowing sparkles & hearts -->
+  <circle cx="200" cy="230" r="88" fill="#FFFFFF" opacity="0.45"/>
+  <path d="M200 278 C200 278 138 237 138 196 C138 175 154 160 173 160 C185 160 195 166 200 176 C205 166 215 160 227 160 C246 160 262 175 262 196 C262 237 200 278 200 278 Z" fill="#E8457E"/>
+  <path d="M168 184 C160 188 156 196 156 204" fill="none" stroke="#FFD6E4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M90 250 L94 260 L104 264 L94 268 L90 278 L86 268 L76 264 L86 260 Z" fill="#FFFFFF"/>
+  <path d="M310 175 L314 185 L324 189 L314 193 L310 203 L306 193 L296 189 L306 185 Z" fill="#FFFFFF"/>
+</svg>
+

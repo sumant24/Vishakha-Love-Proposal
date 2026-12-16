@@ -1,0 +1,123 @@
+:root {
+  --bg-base: #FFFFFF;
+  --bg-soft: #FFF5F8;
+  --pink-light: #FFD6E4;
+  --pink-primary: #FFB3CC;
+  --accent: #FF6F9F;
+  --accent-deep: #E8457E;
+  --text-body: #5A3A46;
+  --pink-glow: rgba(255, 111, 159, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 179, 204, 0.55);
+}
+
+.font-romantic {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-handwritten {
+  font-family: 'Dancing Script', 'Great Vibes', cursive;
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Dancing Script', cursive;
+}
+
+.font-body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.font-marathi {
+  font-family: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', serif;
+  line-height: 1.9;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid var(--glass-border);
+  box-shadow:
+    0 18px 45px -12px rgba(255, 111, 159, 0.22),
+    0 4px 18px rgba(255, 255, 255, 0.85) inset;
+}
+
+.glass-card-strong {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(255, 111, 159, 0.35);
+  box-shadow:
+    0 24px 60px -15px rgba(232, 69, 126, 0.28),
+    0 0 36px rgba(255, 179, 204, 0.35);
+}
+
+.pink-glow-btn {
+  background: linear-gradient(135deg, #FF85B0 0%, #FF6F9F 50%, #E8457E 100%);
+  box-shadow:
+    0 10px 28px -6px rgba(232, 69, 126, 0.55),
+    0 0 24px rgba(255, 111, 159, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.pink-glow-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: shimmerSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    left: -75%;
+  }
+  45%, 100% {
+    left: 140%;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 111, 159, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 28px 6px rgba(255, 111, 159, 0.35);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+.sticker-glow {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 8px 18px rgba(255, 111, 159, 0.42));
+}
+

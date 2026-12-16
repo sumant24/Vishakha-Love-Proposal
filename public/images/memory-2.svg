@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFD6E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#bg2)"/>
+  <circle cx="200" cy="200" r="130" fill="#FFF5F8" stroke="#FFB3CC" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Two cute coffee cups -->
+  <g transform="translate(105,180)">
+    <rect x="0" y="30" width="76" height="68" rx="14" fill="#FFFFFF" stroke="#FF6F9F" stroke-width="3"/>
+    <path d="M76 44 C94 44 94 74 76 74" fill="none" stroke="#FF6F9F" stroke-width="3"/>
+    <ellipse cx="38" cy="30" rx="36" ry="9" fill="#E8457E" opacity="0.25"/>
+    <path d="M26 12 Q20 0 28 -10" fill="none" stroke="#FFB3CC" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46 14 Q40 2 48 -8" fill="none" stroke="#FF6F9F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M38 72 C38 72 25 63 25 54 C25 49 29 46 33 46 C36 46 38 48 38 50 C38 48 40 46 43 46 C47 46 51 49 51 54 C51 63 38 72 38 72 Z" fill="#FF6F9F"/>
+  </g>
+  <g transform="translate(218,195)">
+    <rect x="0" y="30" width="76" height="68" rx="14" fill="#FFF5F8" stroke="#E8457E" stroke-width="3"/>
+    <path d="M76 44 C94 44 94 74 76 74" fill="none" stroke="#E8457E" stroke-width="3"/>
+    <ellipse cx="38" cy="30" rx="36" ry="9" fill="#FF6F9F" opacity="0.3"/>
+    <path d="M28 12 Q22 0 30 -10" fill="none" stroke="#FF6F9F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M48 14 Q42 2 50 -8" fill="none" stroke="#FFB3CC" stroke-width="3" stroke-linecap="round"/>
+    <path d="M38 72 C38 72 25 63 25 54 C25 49 29 46 33 46 C36 46 38 48 38 50 C38 48 40 46 43 46 C47 46 51 49 51 54 C51 63 38 72 38 72 Z" fill="#E8457E"/>
+  </g>
+  <path d="M200 128 C200 128 182 115 182 103 C182 96 188 91 194 91 C197 91 199 93 200 96 C201 93 203 91 206 91 C212 91 218 96 218 103 C218 115 200 128 200 128 Z" fill="#FF6F9F" opacity="0.7"/>
+</svg>
+
