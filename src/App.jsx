@@ -76,7 +76,6 @@ function ProposalExperience() {
     // Distinct one-time YES alert via serverless endpoint (globally locked by yes-alert-sent)
     try {
       if (sessionStorage.getItem('love_proposal_yes_sent') !== 'true') {
-        sessionStorage.setItem('love_proposal_yes_sent', 'true');
         const endpoint = SITE_CONFIG.shareMomentEndpoint || '/api/share-moment';
         fetch(endpoint, {
           method: 'POST',
@@ -87,7 +86,17 @@ function ProposalExperience() {
             acceptedAt: nowIso,
             noDodgeCount,
           }),
-        }).catch(() => {});
+        })
+          .then((res) => {
+            if (res.ok) {
+              try {
+                sessionStorage.setItem('love_proposal_yes_sent', 'true');
+              } catch {
+                // ignore
+              }
+            }
+          })
+          .catch(() => {});
       }
     } catch {
       // ignore

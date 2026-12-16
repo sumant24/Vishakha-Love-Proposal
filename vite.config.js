@@ -6,12 +6,8 @@ import shareMomentHandler from './api/share-moment.js';
 
 function shareMomentApiPlugin() {
   const attachRoute = (middlewares) => {
-    middlewares.use('/api/share-moment', (req, res, next) => {
-      if (req.method === 'POST' || req.method === 'OPTIONS') {
-        shareMomentHandler(req, res);
-        return;
-      }
-      next();
+    middlewares.use('/api/share-moment', (req, res) => {
+      shareMomentHandler(req, res);
     });
   };
 
