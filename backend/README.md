@@ -22,3 +22,4 @@ python app.py
    - `RESEND_API_KEY` + `ALERT_TO_EMAIL` (or `GMAIL_USER` + `GMAIL_APP_PASSWORD`)
    - Optional: `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
 3. Copy your deployed URL (e.g. `https://vishakha-proposal-api.onrender.com/api/share-moment`) into `SITE_CONFIG.shareMomentEndpoint` in `src/data/content.js` and push to `main`.
+
