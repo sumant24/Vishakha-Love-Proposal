@@ -22,11 +22,17 @@ export default function BackgroundHearts() {
 
     const createParticle = (randomY = true) => {
       const rand = Math.random();
-      const kind = rand > 0.88 ? 'sparkle' : rand > 0.82 ? 'kiss' : 'heart';
+      const kind =
+        rand > 0.89 ? 'sparkle' : rand > 0.82 ? 'kiss' : rand > 0.72 ? 'modak' : 'heart';
       return {
         x: Math.random() * width,
         y: randomY ? Math.random() * height : height + 20 + Math.random() * 80,
-        size: kind === 'sparkle' ? 5 + Math.random() * 6 : 8 + Math.random() * 14,
+        size:
+          kind === 'sparkle'
+            ? 5 + Math.random() * 6
+            : kind === 'modak'
+            ? 12 + Math.random() * 9
+            : 8 + Math.random() * 14,
         speedY: reducedMotion ? 0.15 : 0.35 + Math.random() * 0.85,
         swayAmp: 0.4 + Math.random() * 1.1,
         swayFreq: 0.008 + Math.random() * 0.014,
@@ -85,6 +91,36 @@ export default function BackgroundHearts() {
       ctx.restore();
     };
 
+    const drawModak = (x, y, size, alpha, rot) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot * 0.6);
+      ctx.globalAlpha = alpha * 0.95;
+      const r = size * 0.55;
+      ctx.fillStyle = '#FFD6E4';
+      ctx.strokeStyle = '#FF85B0';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.15);
+      ctx.bezierCurveTo(r * 0.75, -r * 0.3, r * 1.05, r * 0.45, r * 0.72, r * 0.85);
+      ctx.quadraticCurveTo(0, r * 1.1, -r * 0.72, r * 0.85);
+      ctx.bezierCurveTo(-r * 1.05, r * 0.45, -r * 0.75, -r * 0.3, 0, -r * 1.15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Tiny pleats
+      ctx.strokeStyle = '#FF6F9F';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.95);
+      ctx.quadraticCurveTo(-r * 0.28, r * 0.1, -r * 0.32, r * 0.82);
+      ctx.moveTo(0, -r * 0.95);
+      ctx.quadraticCurveTo(r * 0.28, r * 0.1, r * 0.32, r * 0.82);
+      ctx.stroke();
+      ctx.restore();
+    };
+
     let tick = 0;
     const render = () => {
       if (document.hidden) {
@@ -106,6 +142,8 @@ export default function BackgroundHearts() {
 
         if (p.kind === 'heart') {
           drawHeart(p.x, p.y, p.size, p.color, p.opacity, p.rotation);
+        } else if (p.kind === 'modak') {
+          drawModak(p.x, p.y, p.size, p.opacity, p.rotation);
         } else if (p.kind === 'sparkle') {
           drawSparkle(p.x, p.y, p.size, '#FFFFFF', p.opacity + 0.15, p.rotation + tick * 0.01);
         } else {

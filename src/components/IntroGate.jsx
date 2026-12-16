@@ -5,6 +5,7 @@ import { Sparkles } from 'lucide-react';
 import { GATE_CONTENT, SITE_CONFIG } from '../data/content';
 import { useAudio } from '../context/AudioContext';
 import { APP_STAGES, useStage } from '../context/StageContext';
+import ModakIcon from './ModakIcon';
 
 export default function IntroGate() {
   const { startMusic, playPop, beatDurationMs } = useAudio();
@@ -50,11 +51,18 @@ export default function IntroGate() {
       >
         <span className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-[#FFF5F8] px-4 py-1.5 text-xs font-medium tracking-wide text-[#E8457E] ring-1 ring-[#FFB3CC]/60">
           <Sparkles className="h-3.5 w-3.5" />
-          {GATE_CONTENT.badge}, {personalization.name}
+          {GATE_CONTENT.badge}
         </span>
 
-        {/* Pulsing Hero Heart + Peeking Waving Sticker */}
+        {/* Pulsing Hero Heart + Steaming Pink Modak + Peeking Sticker */}
         <div className="relative my-4 flex items-center justify-center">
+          <motion.div
+            animate={{ y: [0, -4, 0], rotate: [-4, 4, -4] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -left-12 -bottom-1 z-20 sm:-left-14"
+          >
+            <ModakIcon className="h-14 w-14 sm:h-16 sm:w-16" steaming />
+          </motion.div>
           <motion.img
             src={SITE_CONFIG.stickers.full}
             alt={personalization.name}

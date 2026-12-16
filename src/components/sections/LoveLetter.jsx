@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { LOVE_LETTER_CONTENT } from '../../data/content';
 import { useStage } from '../../context/StageContext';
 import { useAudio } from '../../context/AudioContext';
+import ModakIcon from '../ModakIcon';
 
 export default function LoveLetter() {
   const { personalization } = useStage();
@@ -84,9 +85,9 @@ export default function LoveLetter() {
                     strokeLinecap="round"
                   />
                 </svg>
-                {/* Wax seal */}
-                <span className="absolute flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FF6F9F] to-[#E8457E] text-lg text-white shadow-md transition-transform duration-300 group-hover:scale-110">
-                  💌
+                {/* Modak wax seal */}
+                <span className="absolute flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FFF5F8] to-[#FFD6E4] shadow-md ring-2 ring-[#FF6F9F] transition-transform duration-300 group-hover:scale-110">
+                  <ModakIcon className="h-9 w-9" />
                 </span>
               </div>
 
@@ -105,7 +106,7 @@ export default function LoveLetter() {
               className="glass-card-strong mx-auto rounded-[2rem] bg-white/90 px-7 py-9 text-left sm:px-12 sm:py-12"
             >
               <p className="font-handwritten text-3xl font-bold text-[#E8457E]">
-                {LOVE_LETTER_CONTENT.salutation} {personalization.name},
+                {LOVE_LETTER_CONTENT.salutation}
               </p>
 
               <div className="mt-5 min-h-[160px] space-y-4 text-base leading-relaxed text-[#5A3A46] sm:text-[17px]">

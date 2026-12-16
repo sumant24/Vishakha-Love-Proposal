@@ -4,6 +4,7 @@ import { PROPOSAL_CONTENT, SITE_CONFIG } from '../data/content';
 import { useStage } from '../context/StageContext';
 import YesButton from './YesButton';
 import RunawayNoButton from './RunawayNoButton';
+import ModakIcon from './ModakIcon';
 
 function ReactiveProposalSticker({ noDodgeCount, name }) {
   const reactions = PROPOSAL_CONTENT.stickerReactions;
@@ -13,7 +14,15 @@ function ReactiveProposalSticker({ noDodgeCount, name }) {
       : null;
 
   return (
-    <div className="relative mx-auto mb-3 flex h-32 w-40 items-center justify-center">
+    <div className="relative mx-auto mb-3 flex h-32 w-52 items-center justify-center">
+      <motion.div
+        animate={{ y: [0, -5, 0], rotate: [-5, 5, -5] }}
+        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        className="mr-1"
+      >
+        <ModakIcon className="h-14 w-14 sm:h-16 sm:w-16" steaming />
+      </motion.div>
+
       <motion.img
         key={noDodgeCount}
         src={SITE_CONFIG.stickers.full}
@@ -43,7 +52,7 @@ function ReactiveProposalSticker({ noDodgeCount, name }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-            className="absolute -right-4 -top-1 rounded-2xl rounded-bl-xs bg-white px-3 py-1.5 text-xs font-bold whitespace-nowrap text-[#E8457E] shadow-md ring-1 ring-[#FFB3CC] sm:-right-8"
+            className="absolute -right-2 -top-1 rounded-2xl rounded-bl-xs bg-white px-3 py-1.5 text-xs font-bold whitespace-nowrap text-[#E8457E] shadow-md ring-1 ring-[#FFB3CC] sm:-right-6"
           >
             {bubbleText}
           </motion.div>

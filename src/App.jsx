@@ -59,7 +59,7 @@ function ProposalExperience() {
 
   // Update document title dynamically when ?name= is customized
   useEffect(() => {
-    document.title = `For You, ${personalization.name} 💌`;
+    document.title = `For my Ukadicha Modak 💖 (${personalization.name})`;
   }, [personalization.name]);
 
   const handleAcceptProposal = () => {

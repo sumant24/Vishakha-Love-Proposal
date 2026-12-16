@@ -101,9 +101,22 @@ export default function Hero() {
         </AnimatePresence>
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
-          <h1 className="font-handwritten text-5xl font-bold tracking-wide text-[#E8457E] drop-shadow-[0_4px_16px_rgba(255,111,159,0.28)] sm:text-7xl">
-            {HERO_CONTENT.greetingPrefix} {personalization.name} 💕
-          </h1>
+          <div>
+            <h1 className="font-handwritten text-5xl font-bold tracking-wide text-[#E8457E] drop-shadow-[0_4px_16px_rgba(255,111,159,0.28)] sm:text-7xl">
+              {HERO_CONTENT.greetingPrefix} {personalization.name} 💕
+            </h1>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75, duration: 0.9 }}
+              className="font-handwritten mt-2 text-2xl font-bold text-[#FF6F9F] sm:text-3xl"
+            >
+              {HERO_CONTENT.petName}{' '}
+              <span className="font-marathi text-lg font-semibold text-[#E8457E]/90">
+                ({HERO_CONTENT.petNameMarathi})
+              </span>
+            </motion.p>
+          </div>
           <motion.img
             src={SITE_CONFIG.stickers.full}
             alt={personalization.name}

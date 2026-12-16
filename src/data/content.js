@@ -46,19 +46,21 @@ export const SITE_CONFIG = {
 };
 
 export const GATE_CONTENT = {
-  badge: 'Made just for you',
-  heading: 'Something special is waiting for you...',
-  marathiTease: 'तुझ्यासाठी एक खास सरप्राइज आहे 💌',
+  badge: 'Making something sweet for you...',
+  heading: 'Something sweet is waiting for my Ukadicha Modak 💌',
+  marathiTease: 'माझा उकडीचा मोदक — तुझ्यासाठी एक खास सरप्राइज 💖',
   cta: 'Tap to open 💌',
   hint: 'Turn your sound on 🔊 (and switch off silent mode on iPhone) for the full experience',
 };
 
 export const HERO_CONTENT = {
   greetingPrefix: 'Hey',
+  petName: 'My Ukadicha Modak',
+  petNameMarathi: 'माझा उकडीचा मोदक',
   subtitle: 'I put a little piece of my heart into every scroll below...',
   easterEggPrompt: 'Psst... tap the floating heart 💕',
   easterEggMessage:
-    'Secret note: Every time my phone lights up with your name, my whole day instantly gets better. ✨',
+    'Secret note: Soft on the outside, sweetest inside—every time my phone lights up with your name, my whole day gets brighter. ✨',
   scrollCue: 'Scroll down gently',
 };
 
@@ -139,7 +141,7 @@ export const ACROSTIC_ITEMS = [
 export const LOVE_LETTER_CONTENT = {
   eyebrow: 'A Little Note For You',
   marathiHeading: 'माझ्या मनातलं काहीतरी...',
-  salutation: 'Dearest',
+  salutation: 'My dearest Ukadicha Modak,',
   paragraphs: [
     'I tried finding the coolest, smoothest way to tell you how I feel. Truth is, around you, I forget every rehearsed line anyway.',
     'You make me smile at my phone like an idiot, look forward to every little update about your day, and care in a way I never saw coming.',
@@ -149,75 +151,89 @@ export const LOVE_LETTER_CONTENT = {
 };
 
 export const MINI_GAME_CONTENT = {
-  heading: 'One Tiny Task Before The Big Question 💕',
-  subtext: 'Catch 10 floating hearts to unlock what I have been wanting to ask you!',
+  heading: 'Catch 10 Steamed Modaks 💕',
+  subtext: 'Tap the drifting pink modaks (or catch them in the plate) to unlock the big question!',
   targetCount: 10,
   milestones: {
-    0: 'Tap the floating hearts! 🌸',
-    3: 'Ooh, quick fingers! Keep going ✨',
-    6: 'More than halfway there! 💖',
-    9: 'Just ONE last heart left! 🥹',
-    10: 'Unlocked! Ready for the real question... 💌',
+    0: 'Tap the floating modaks! 🌸',
+    3: 'Ooh, sweet catch! Keep going ✨',
+    6: 'More than halfway there, Modak! 💖',
+    9: 'Just ONE last modak left! 🥹',
+    10: 'All 10 caught! Ready for the real question... 💌',
   },
 };
 
 export const PROPOSAL_CONTENT = {
   badge: 'The Real Question',
-  question: 'Will you date me? 💖',
+  question: 'Will you date me, My Ukadicha Modak? 💖',
   subline: 'No pressure... except the universe is kind of rooting for us ✨',
   yesLabel: 'YES! 💕',
   stickerReactions: [
     'Hmm? 👀',
-    'Wait—what? 😜',
-    'Nope, try again 😂',
+    'But I’m your modak 🥺',
+    'Modak can’t say no 😋',
     'Just tap YES already 💕',
     'I am watching you 😉',
     'You know it’s YES 💖',
   ],
   noCaptions: [
     'No',
-    'Are you sure? 🥺',
+    'But I’m your modak 🥺',
+    'Modak can’t say no 😋',
     'Think again 😜',
     'Pleaseee 💕',
     'Last chance 😏',
     'Nice try 😂',
-    'Catch me if you can 🏃‍♀️',
     'Still clicking No? 😘',
   ],
 };
 
 export const CELEBRATION_CONTENT = {
+  petAck: 'Thank you, my Ukadicha Modak 💖',
   headline: 'She Said YES! 💖',
-  marathiSub: 'आणि माझं जगच बदललं ✨',
+  marathiSub: 'माझा उकडीचा मोदक — आणि माझं जगच बदललं ✨',
   lines: [
     'From the first moment I met you, my days became brighter and my heart became a little happier.',
     'You are my favourite person, my calm, and my happiest smile.',
     "I don't have a perfect speech, Vishakha, but I have a completely sincere heart.",
     "Thank you for saying YES. You've just made me the happiest person in the world. 💖",
   ],
+  closingLine: 'Forever your Ukadicha Modak 💖',
 };
 
 export const UKHANA_LIST = [
   {
     id: 1,
+    line1: 'उकडीचा मोदक, तुपाची धार,',
+    line2: 'विशाखाचं नाव घेतो, तिच्यावरच माझं प्रेम अपार.',
+    meaning: 'Like a warm ukadicha modak with pure ghee, I speak Vishakha’s name—my love for her is boundless.',
+  },
+  {
+    id: 2,
+    line1: 'गोड गोड मोदकात सारण प्रेमाचं,',
+    line2: 'विशाखाचं नाव घेतो, वचन देतो साथीचं.',
+    meaning: 'Inside the sweetest modak is a filling of love; I take Vishakha’s name and promise to stay by her side.',
+  },
+  {
+    id: 3,
     line1: 'चांदण्यांच्या रात्री, चंद्राची साथ,',
     line2: 'विशाखाचं नाव घेतो, देतो आयुष्यभर हातात हात.',
     meaning: 'Under starry nights with the moon beside us, I take Vishakha’s name and hold her hand forever.',
   },
   {
-    id: 2,
+    id: 4,
     line1: 'सात जन्माच्या गाठी बांधल्या देवाने,',
     line2: 'विशाखाचं नाव घेतो मी मोठ्या प्रेमाने.',
     meaning: 'With knots tied across lifetimes, I speak Vishakha’s name with all my love.',
   },
   {
-    id: 3,
+    id: 5,
     line1: 'गुलाबाच्या फुलाला काट्याचं कोंदण,',
     line2: 'विशाखाचं नाव घेतो, तिला माझं सारं जीवन अर्पण.',
     meaning: 'Like a rose protected in its frame, I speak Vishakha’s name and dedicate my heart to her.',
   },
   {
-    id: 4,
+    id: 6,
     line1: 'संसाराच्या वेलीवर फुललं प्रेमाचं फूल,',
     line2: 'विशाखाच्या येण्याने पडली माझ्या आयुष्याला सुंदर भूल.',
     meaning: 'A flower of love bloomed on life’s vine; with Vishakha’s arrival, my life is beautifully enchanted.',

@@ -409,6 +409,9 @@ export default function CelebrationOverlay() {
 
           {/* Headline & Proposal Message */}
           <div className="glass-card-strong w-full rounded-[2rem] px-6 py-8 sm:px-10 sm:py-10">
+            <span className="mb-3 inline-block rounded-full bg-[#FFF5F8] px-4 py-1 text-xs font-semibold text-[#E8457E] ring-1 ring-[#FFB3CC]">
+              {CELEBRATION_CONTENT.petAck}
+            </span>
             <h1 className="font-handwritten text-5xl font-bold text-[#E8457E] sm:text-6xl">
               {CELEBRATION_CONTENT.headline}
             </h1>
@@ -619,7 +622,11 @@ export default function CelebrationOverlay() {
                 </div>
               )}
 
-              {/* Screenshot Hint + Replay / Share */}
+              {/* Closing Pet Name Line + Screenshot Hint + Replay / Share */}
+              <p className="font-handwritten text-3xl font-bold text-[#E8457E]">
+                {CELEBRATION_CONTENT.closingLine}
+              </p>
+
               <p className="text-xs font-medium text-[#5A3A46]/80">
                 📸 Tip: Take a screenshot of this screen as our Day-One keepsake!
               </p>
