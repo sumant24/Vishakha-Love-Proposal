@@ -106,3 +106,4 @@ export default function ModakIcon({ className = 'h-12 w-12', steaming = false })
     </div>
   );
 }
+

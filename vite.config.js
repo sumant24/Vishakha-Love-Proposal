@@ -27,6 +27,6 @@ function shareMomentApiPlugin() {
 }
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/Vishakha-Love-Proposal/' : '/',
+  base: '/',
   plugins: [react(), tailwindcss(), shareMomentApiPlugin()],
 });

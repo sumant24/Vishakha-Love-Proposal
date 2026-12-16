@@ -75,16 +75,12 @@ async function releaseLock(lockKey) {
 function getAllowedRequestOrigin(req) {
   const originHeader = req.headers?.origin || '';
   const refererHeader = req.headers?.referer || '';
-  const hostHeader = req.headers?.host || '';
+  const hostHeader = (req.headers?.['x-forwarded-host'] || req.headers?.host || '').split(',')[0].trim();
 
   const configured = (process.env.ALLOWED_ORIGINS || '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
-
-  if (process.env.VERCEL_URL) {
-    configured.push(`https://${process.env.VERCEL_URL.toLowerCase()}`);
-  }
 
   let requestOrigin = '';
   try {
@@ -99,16 +95,21 @@ function getAllowedRequestOrigin(req) {
 
   if (!requestOrigin) return null;
 
-  if (configured.length > 0) {
-    return configured.includes(requestOrigin) ? requestOrigin : null;
+  if (configured.length > 0 && configured.includes(requestOrigin)) {
+    return requestOrigin;
   }
 
+  // Same-origin check works across Vercel production alias, custom domains, preview URLs, and localhost
   try {
     const reqHost = new URL(requestOrigin).host.toLowerCase();
-    return hostHeader && reqHost === hostHeader.toLowerCase() ? requestOrigin : null;
+    if (hostHeader && reqHost === hostHeader.toLowerCase()) {
+      return requestOrigin;
+    }
   } catch {
     return null;
   }
+
+  return null;
 }
 
 function buildEmailPayload(eventType, payload = {}) {
